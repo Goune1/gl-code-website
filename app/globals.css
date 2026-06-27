@@ -1,26 +1,27 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+::selection { background: rgba(245, 166, 35, 0.25); color: #fff; }
+
+@keyframes glcFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+.glc-nav-link:hover  { background: #161616 !important; color: #fff !important; }
+.glc-nav-btn:hover   { background: #FFB845 !important; }
+.glc-btn-primary:hover { background: #FFB845 !important; transform: translateY(-1px) !important; }
+.glc-btn-ghost:hover { background: #161616 !important; border-color: #333 !important; }
+.glc-feature-card:hover { border-color: #2A2A2A !important; background: #101010 !important; }
+.glc-cta-btn:hover   { background: #FFB845 !important; transform: translateY(-1px) !important; }
+.glc-footer-link:hover { color: #fff !important; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (max-width: 760px) {
+  .glc-hero-frame { transform: none !important; }
+  .glc-features-grid { grid-template-columns: 1fr !important; }
+  .glc-features-grid > div { grid-column: span 1 !important; }
+  .glc-duo-grid { grid-template-columns: 1fr !important; }
+  .glc-hero-ctas { flex-direction: column !important; align-items: center !important; }
 }
